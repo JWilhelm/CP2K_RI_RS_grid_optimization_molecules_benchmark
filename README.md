@@ -19,7 +19,7 @@ The grid optimization is faster for the systems with water, where the old rule g
 
 `gw_*`: aug-TZVP-MOLOPT-GTH-tier-2 basis sets, default number of grid points. The reference `*_r20` has 20 instead of 7 grid points per atomic orbital.
 
-A figure will be added when the reference for 17 H₂O has finished.
+The runs with the new rule are being repeated with the final code; a figure follows. The same holds for the runs `*_r12` with 12 grid points per atomic orbital and for Si₄₅H₅₆.
 
 ## Crystals, Hartree-Fock
 
@@ -27,13 +27,7 @@ A figure will be added when the reference for 17 H₂O has finished.
 
 49 crystals with k-points, 4 MPI ranks x 2 threads; Al₂O₃, BaTiO₃, BaZrO₃, CaTiO₃, Cu, Cu₂O, HfO₂, Li₂O, MoS₂, Ni, SrTiO₃, TiO₂, Zn and ZnO 16 ranks x 4 threads. (a) Error of the total energy with respect to `RS_AO_RATIO` 14. (b) Time of the grid optimization. Shown is `RS_AO_RATIO` 8; the runs `*_8.5` have `RS_AO_RATIO` 8.5.
 
-Ni is missing in the figure: its SCF did not reach the convergence criterion in 60 steps (outputs in `results/crystals/Ni.fcc/`) and is repeated with more steps.
-
-## Rotated crystals
-
-![Rotated crystals](rotated_crystals.png)
-
-Change of the Hartree-Fock total energy when the crystal is rotated (three random rotations). The energy depends on the orientation with both rules, because the grid optimization starts from Lebedev grids with fixed axes.
+The inputs use `MAX_SCF 60` (Ni: 300). All runs with 8 and 14 grid points per atomic orbital converged; the run of Ni with the old rule and `RS_AO_RATIO` 8.5 did not converge in 300 steps.
 
 ## Silicon cluster Si₄₅H₅₆, G₀W₀@PBE
 

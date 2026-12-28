@@ -43,7 +43,7 @@ for i, (name, _) in enumerate(SYSTEMS):
         print("%-20s %-9s grid %6.1f s total %6.1f s error %7.3f meV/atom" % (name, rule, grid, total, (energy - exact)*HARTREE_IN_MEV/atoms))
 axes[0].set_yticks(range(len(SYSTEMS)), [label for _, label in SYSTEMS])
 axes[0].invert_yaxis()
-for ax, title, spacing in zip(axes, ("Grid optimization (s)", "Total run time (s)", "Energy error (meV per atom)"), (50, 200, 1)):
+for ax, title, spacing in zip(axes, ("Grid optimization (s)", "Total run time (s)", "Total energy error vs\nHartree-Fock without RI\n(meV per atom)"), (50, 200, 1)):
     ax.set_xlabel(title)
     ax.xaxis.set_major_locator(MultipleLocator(spacing))
 for ax, panel in zip(axes, "abc"):

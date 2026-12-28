@@ -45,7 +45,7 @@ fig, axes = plt.subplots(2, 1, figsize=(7.2, 5.0), sharex=True)
 for rule in COLOUR:
     for ax, column in zip(axes, (1, 2)):
         ax.plot(range(len(rows)), [r[column][rule] for r in rows], "o", ms=4, color=COLOUR[rule], label=LABEL[rule])
-axes[0].set_ylabel("Error of the total energy\n(meV per atom)")
+axes[0].set_ylabel("Hartree-Fock total\nenergy error vs 14 points\nper orbital (meV per atom)")
 axes[1].set_ylabel("Grid optimization (s)")
 formula = [re.sub(r"(\d+)", r"$_{\1}$", r[0].split(".", 1)[0]) + " " + re.sub(r"_(\d)", r"$_\1$", r[0].split(".", 1)[1]) for r in rows]
 axes[1].set_xticks(range(len(rows)), formula, rotation=90, fontsize=7)
