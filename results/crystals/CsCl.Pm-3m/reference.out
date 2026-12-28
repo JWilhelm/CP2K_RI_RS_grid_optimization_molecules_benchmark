@@ -1,0 +1,1238 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             83 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               4
+ DBCSR| OMP: Current number of threads                                         2
+ DBCSR| OMP: Max number of threads                                             2
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-28 11:37:44.373
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2cn0292
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2880192
+  **** **  *******  **  PROGRAM STARTED IN
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      302ae76
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-28 11:37:02
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in                             /tmp/eprop2d1_build_short
+ CP2K| Input file name                                                   ref.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                BASIS_AUG_MOLOPT_GTH
+ GLOBAL| Potential file name                                       POTENTIAL_UZH
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        run
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             4
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    2
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                       256M
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            263881376     263881376     263881376     263881376
+ MEMORY| MemFree             244965476     244965068     244965476     244965374
+ MEMORY| Buffers                  2184          2184          2184          2184
+ MEMORY| Cached                6031616       6031616       6031616       6031616
+ MEMORY| Slab                  1491504       1491504       1491504       1491504
+ MEMORY| SReclaimable           325004        325004        325004        325004
+ MEMORY| MemLikelyFree       246630492     246630084     246630492     246630390
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+ CELL| Volume [angstrom^3]:                                            71.148278
+ CELL| Vector a [angstrom]:       4.144     0.000     0.000   |a| =     4.143698
+ CELL| Vector b [angstrom]:       0.000     4.144     0.000   |b| =     4.143698
+ CELL| Vector c [angstrom]:       0.000     0.000     4.144   |c| =     4.143698
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                        71.148278
+ CELL_REF| Vector a [angstrom     4.144     0.000     0.000   |a| =     4.143698
+ CELL_REF| Vector b [angstrom     0.000     4.144     0.000   |b| =     4.143698
+ CELL_REF| Vector c [angstrom     0.000     0.000     4.144   |c| =     4.143698
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+ DFT| Spin restricted Kohn-Sham (RKS) calculation                            RKS
+ DFT| Multiplicity                                                             1
+ DFT| Number of spin states                                                    1
+ DFT| Charge                                                                   0
+ DFT| Self-interaction correction (SIC)                                       NO
+ DFT| Cutoffs: density                                              1.000000E-10
+ DFT|          gradient                                             1.000000E-10
+ DFT|          tau                                                  1.000000E-10
+ DFT|          cutoff_smoothing_range                               0.000000E+00
+ DFT| XC density smoothing                                                  NONE
+ DFT| XC derivatives                                                          PW
+
+ FUNCTIONAL| PBE:
+ FUNCTIONAL| J.P.Perdew, K.Burke, M.Ernzerhof, Phys. Rev. Letter, vol. 77, n 18,
+ FUNCTIONAL|  pp. 3865-3868, (1996)sx=0.000sc=1.000{spin unpolarized}           
+ FUNCTIONAL| XWPBE:
+ FUNCTIONAL| Jochen Heyd and Gustavo E. Scuseria, J. Chem. Phys., 120, 7274 {LDA
+ FUNCTIONAL|  version}                                                          
+
+
+ QS| Method:                                                                 GPW
+ QS| Density plane wave grid type                        NON-SPHERICAL FULLSPACE
+ QS| Number of grid levels:                                                    4
+ QS| Density cutoff [a.u.]:                                                300.0
+ QS| Multi grid cutoff [a.u.]: 1) grid level                               300.0
+ QS|                           2) grid level                               100.0
+ QS|                           3) grid level                                33.3
+ QS|                           4) grid level                                11.1
+ QS| Grid level progression factor:                                          3.0
+ QS| Relative density cutoff [a.u.]:                                        30.0
+ QS| Interaction thresholds: eps_pgf_orb:                                1.0E-07
+ QS|                         eps_filter_matrix:                          0.0E+00
+ QS|                         eps_core_charge:                            1.0E-16
+ QS|                         eps_rho_gspace:                             1.0E-14
+ QS|                         eps_rho_rspace:                             1.0E-14
+ QS|                         eps_gvg_rspace:                             1.0E-07
+ QS|                         eps_ppl:                                    1.0E-02
+ QS|                         eps_ppnl:                                   1.0E-09
+
+
+ ATOMIC KIND INFORMATION
+
+  1. Atomic kind: Cs                                    Number of atoms:       1
+
+     Orbital Basis Set                                     DZVP-MOLOPT-SR-GTH-q9
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               6
+       Number of primitive Cartesian functions:                                6
+       Number of Cartesian basis functions:                                   15
+       Number of spherical basis functions:                                   14
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s                1.000866       0.374652
+                                                         0.913482       0.447213
+                                                         0.666654      -0.482233
+                                                         0.332486      -0.299606
+                                                         0.149837      -0.045594
+                                                         0.026691       0.024754
+
+                          1       2    3s                1.000866       0.063459
+                                                         0.913482      -0.059302
+                                                         0.666654       0.056266
+                                                         0.332486      -0.135928
+                                                         0.149837       0.012155
+                                                         0.026691       0.050045
+
+                          1       3    4s                1.000866       0.019138
+                                                         0.913482       0.189431
+                                                         0.666654      -0.298798
+                                                         0.332486       0.818329
+                                                         0.149837      -0.509541
+                                                         0.026691       0.047786
+
+                          1       4    3px               1.000866      -0.632251
+                                                         0.913482      -0.025433
+                                                         0.666654       0.528297
+                                                         0.332486       0.148959
+                                                         0.149837       0.056305
+                                                         0.026691       0.000225
+                          1       4    3py               1.000866      -0.632251
+                                                         0.913482      -0.025433
+                                                         0.666654       0.528297
+                                                         0.332486       0.148959
+                                                         0.149837       0.056305
+                                                         0.026691       0.000225
+                          1       4    3pz               1.000866      -0.632251
+                                                         0.913482      -0.025433
+                                                         0.666654       0.528297
+                                                         0.332486       0.148959
+                                                         0.149837       0.056305
+                                                         0.026691       0.000225
+
+                          1       5    4px               1.000866       0.003116
+                                                         0.913482       0.100874
+                                                         0.666654      -0.106148
+                                                         0.332486      -0.012146
+                                                         0.149837      -0.009508
+                                                         0.026691       0.015912
+                          1       5    4py               1.000866       0.003116
+                                                         0.913482       0.100874
+                                                         0.666654      -0.106148
+                                                         0.332486      -0.012146
+                                                         0.149837      -0.009508
+                                                         0.026691       0.015912
+                          1       5    4pz               1.000866       0.003116
+                                                         0.913482       0.100874
+                                                         0.666654      -0.106148
+                                                         0.332486      -0.012146
+                                                         0.149837      -0.009508
+                                                         0.026691       0.015912
+
+                          1       6    4dx2              1.000866       0.209582
+                                                         0.913482       0.087006
+                                                         0.666654      -0.167560
+                                                         0.332486      -0.110462
+                                                         0.149837      -0.034232
+                                                         0.026691       0.000970
+                          1       6    4dxy              1.000866       0.363006
+                                                         0.913482       0.150699
+                                                         0.666654      -0.290222
+                                                         0.332486      -0.191325
+                                                         0.149837      -0.059291
+                                                         0.026691       0.001680
+                          1       6    4dxz              1.000866       0.363006
+                                                         0.913482       0.150699
+                                                         0.666654      -0.290222
+                                                         0.332486      -0.191325
+                                                         0.149837      -0.059291
+                                                         0.026691       0.001680
+                          1       6    4dy2              1.000866       0.209582
+                                                         0.913482       0.087006
+                                                         0.666654      -0.167560
+                                                         0.332486      -0.110462
+                                                         0.149837      -0.034232
+                                                         0.026691       0.000970
+                          1       6    4dyz              1.000866       0.363006
+                                                         0.913482       0.150699
+                                                         0.666654      -0.290222
+                                                         0.332486      -0.191325
+                                                         0.149837      -0.059291
+                                                         0.026691       0.001680
+                          1       6    4dz2              1.000866       0.209582
+                                                         0.913482       0.087006
+                                                         0.666654      -0.167560
+                                                         0.332486      -0.110462
+                                                         0.149837      -0.034232
+                                                         0.026691       0.000970
+
+       Atomic covalent radius [Angstrom]:                                  2.350
+
+       Atomic van der Waals radius [Angstrom]:                             3.430
+
+     GTH Potential information for                                    GTH-PBE-q9
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:               1.718218
+       Electronic configuration (s p d ...):                       3   6   0   0
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.539443   33.319691   -2.853370
+
+       Parameters of the non-local part of the GTH pseudopotential:
+
+                   l      r(l)      h(i,j,l)
+
+                   0    0.459780   -3.328308    2.455662
+                                    2.455662   -3.187290
+                   1    0.366092   -5.004606    0.840388
+                                    0.840388   -0.996858
+                   2    0.769691    0.198217
+                   3    0.597039   -1.550470
+
+  2. Atomic kind: Cl                                    Number of atoms:       1
+
+     Orbital Basis Set                                     DZVP-MOLOPT-SR-GTH-q7
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               5
+       Number of primitive Cartesian functions:                                4
+       Number of Cartesian basis functions:                                   14
+       Number of spherical basis functions:                                   13
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s                2.379078       0.403013
+                                                         1.470718       0.018727
+                                                         0.461213      -0.342539
+                                                         0.150015      -0.058490
+
+                          1       2    3s                2.379078       0.556232
+                                                         1.470718       0.430620
+                                                         0.461213      -0.745502
+                                                         0.150015       0.311453
+
+                          1       3    3px               2.379078       0.636316
+                                                         1.470718      -0.580855
+                                                         0.461213      -0.325785
+                                                         0.150015      -0.051764
+                          1       3    3py               2.379078       0.636316
+                                                         1.470718      -0.580855
+                                                         0.461213      -0.325785
+                                                         0.150015      -0.051764
+                          1       3    3pz               2.379078       0.636316
+                                                         1.470718      -0.580855
+                                                         0.461213      -0.325785
+                                                         0.150015      -0.051764
+
+                          1       4    4px               2.379078       0.838044
+                                                         1.470718      -0.610657
+                                                         0.461213      -0.295677
+                                                         0.150015       0.171492
+                          1       4    4py               2.379078       0.838044
+                                                         1.470718      -0.610657
+                                                         0.461213      -0.295677
+                                                         0.150015       0.171492
+                          1       4    4pz               2.379078       0.838044
+                                                         1.470718      -0.610657
+                                                         0.461213      -0.295677
+                                                         0.150015       0.171492
+
+                          1       5    4dx2              2.379078       0.509952
+                                                         1.470718       0.891639
+                                                         0.461213       0.295732
+                                                         0.150015       0.008371
+                          1       5    4dxy              2.379078       0.883263
+                                                         1.470718       1.544364
+                                                         0.461213       0.512223
+                                                         0.150015       0.014498
+                          1       5    4dxz              2.379078       0.883263
+                                                         1.470718       1.544364
+                                                         0.461213       0.512223
+                                                         0.150015       0.014498
+                          1       5    4dy2              2.379078       0.509952
+                                                         1.470718       0.891639
+                                                         0.461213       0.295732
+                                                         0.150015       0.008371
+                          1       5    4dyz              2.379078       0.883263
+                                                         1.470718       1.544364
+                                                         0.461213       0.512223
+                                                         0.150015       0.014498
+                          1       5    4dz2              2.379078       0.509952
+                                                         1.470718       0.891639
+                                                         0.461213       0.295732
+                                                         0.150015       0.008371
+
+       Atomic covalent radius [Angstrom]:                                  0.990
+
+       Atomic van der Waals radius [Angstrom]:                             1.750
+
+     GTH Potential information for                                    GTH-PBE-q7
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:               2.972287
+       Electronic configuration (s p d ...):                       2   5   0   0
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.410147   -6.378521
+
+       Parameters of the non-local part of the GTH pseudopotential:
+
+                   l      r(l)      h(i,j,l)
+
+                   0    0.339553   15.219287   -4.934522
+                                   -4.934522    6.370683
+                   1    0.378489    4.338598
+
+
+ MOLECULE KIND INFORMATION
+
+
+ All atoms are their own molecule, skipping detailed information
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          2
+                             - Shell sets:                                     2
+                             - Shells:                                        11
+                             - Primitive Cartesian functions:                 10
+                             - Cartesian basis functions:                     29
+                             - Spherical basis functions:                     27
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      3
+
+
+ MODULE QUICKSTEP: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 Cs   55      0.000000      0.000000      0.000000   9.0000 132.9055
+      2    2 Cl   17      2.071849      2.071849      2.071849   7.0000  35.4530
+
+
+
+ SCF PARAMETERS         Density guess:                                   RESTART
+                        --------------------------------------------------------
+                        max_scf:                                              60
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                         8    0
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Grid distributed over                                     4 processors
+ PW_GRID| Real space group dimensions                                     4    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                    300.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -32      31                Points:          64
+ PW_GRID|   Bounds   2            -32      31                Points:          64
+ PW_GRID|   Bounds   3            -32      31                Points:          64
+ PW_GRID| Volume element (a.u.^3)  0.1832E-02     Volume (a.u.^3)       480.1324
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                            65536.0       65536       65536
+ PW_GRID|   G-Rays                                1024.0        1024        1024
+ PW_GRID|   Real Space Points                    65536.0       65536       65536
+
+ PW_GRID| Information for grid number                                          2
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Grid distributed over                                     4 processors
+ PW_GRID| Real space group dimensions                                     4    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                    100.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -18      17                Points:          36
+ PW_GRID|   Bounds   2            -18      17                Points:          36
+ PW_GRID|   Bounds   3            -18      17                Points:          36
+ PW_GRID| Volume element (a.u.^3)  0.1029E-01     Volume (a.u.^3)       480.1324
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                            11664.0       11772       11592
+ PW_GRID|   G-Rays                                 324.0         327         322
+ PW_GRID|   Real Space Points                    11664.0       11664       11664
+
+ PW_GRID| Information for grid number                                          3
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Grid distributed over                                     4 processors
+ PW_GRID| Real space group dimensions                                     4    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                     33.3
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -12      11                Points:          24
+ PW_GRID|   Bounds   2            -12      11                Points:          24
+ PW_GRID|   Bounds   3            -12      11                Points:          24
+ PW_GRID| Volume element (a.u.^3)  0.3473E-01     Volume (a.u.^3)       480.1324
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                             3456.0        3480        3432
+ PW_GRID|   G-Rays                                 144.0         145         143
+ PW_GRID|   Real Space Points                     3456.0        3456        3456
+
+ PW_GRID| Information for grid number                                          4
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Grid distributed over                                     4 processors
+ PW_GRID| Real space group dimensions                                     4    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                     11.1
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -6       5                Points:          12
+ PW_GRID|   Bounds   2             -6       5                Points:          12
+ PW_GRID|   Bounds   3             -6       5                Points:          12
+ PW_GRID| Volume element (a.u.^3)  0.2779         Volume (a.u.^3)       480.1324
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                              432.0         468         408
+ PW_GRID|   G-Rays                                  36.0          39          34
+ PW_GRID|   Real Space Points                      432.0         432         432
+
+ POISSON| Solver                                                        PERIODIC
+ POISSON| Periodicity                                                        XYZ
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1            -32      31                Points:          64
+ RS_GRID|   Bounds   2            -32      31                Points:          64
+ RS_GRID|   Bounds   3            -32      31                Points:          64
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ RS_GRID| Information for grid number                                          2
+ RS_GRID|   Bounds   1            -18      17                Points:          36
+ RS_GRID|   Bounds   2            -18      17                Points:          36
+ RS_GRID|   Bounds   3            -18      17                Points:          36
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ RS_GRID| Information for grid number                                          3
+ RS_GRID|   Bounds   1            -12      11                Points:          24
+ RS_GRID|   Bounds   2            -12      11                Points:          24
+ RS_GRID|   Bounds   3            -12      11                Points:          24
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ RS_GRID| Information for grid number                                          4
+ RS_GRID|   Bounds   1             -6       5                Points:          12
+ RS_GRID|   Bounds   2             -6       5                Points:          12
+ RS_GRID|   Bounds   3             -6       5                Points:          12
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ *******************************************************************************
+                                    Kpoints
+ *******************************************************************************
+ BRILLOUIN| K-point scheme                                        Monkhorst-Pack
+ BRILLOUIN| K-Point grid                                             4    4    4
+ BRILLOUIN| K-point symmetry accuracy                               0.100000E-05
+ BRILLOUIN| K-Point point group symmetrization                               OFF
+ BRILLOUIN| Wavefunction type                                            COMPLEX
+ BRILLOUIN| Number of k-points                                                32
+ *******************************************************************************
+
+  HFX_INFO| Replica ID:                                                        1
+  HFX_INFO| FRACTION:                                               0.2500000000
+  HFX_INFO| Interaction Potential:                                    SHORTRANGE
+  HFX_INFO| Omega:                                                  0.1100000000
+  HFX_INFO| Cutoff Radius [angstrom]:                               8.2873966800
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                16
+
+ Number of orbital functions:                                                 27
+ Number of independent orbital functions:                                     27
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+ AUTO_RI| Requested number of RI functions:                                   81
+ AUTO_RI| Largest angular momentum of the reference RI pool of Cs:             4
+ AUTO_RI| Largest angular momentum of the reference RI pool of Cl:             4
+ AUTO_RI| Functions in the reference RI pool:                                170
+ AUTO_RI| RI basis from the natural orbitals of the density matrix
+ 
+ AUTO_RI| Number of automatic RI functions for χ, ε, W:                       81
+ AUTO_RI| Total RI basis optimization time:                                0.0 s
+ RI-RS basis radii (Å):
+     Kind  Elem     r_AO (Å)     r_RI (Å)
+        1    Cs       17.0261       12.0393
+        2    Cl        7.1818        5.0783
+ 
+ RS_AO_RATIO of Cs (DZVP-MOLOPT-SR-GTH-q9)                                  14.0
+ RS_AO_RATIO of Cl (DZVP-MOLOPT-SR-GTH-q7)                                  14.0
+
+ Started RI-RS grid optimization
+ Minimum number of atoms in cluster for grid optimization (Cs, Cl):            9
+ Maximum number of atoms in cluster for grid optimization (Cs, Cl):            9
+ RI-RS grid maximum evaluations (MAX_ITER):                                  200
+ RI-RS grid initial normalized error                          1.307427004085E-05
+ 
+ RI-RS grid eval   1 / 200,   3C error: 1.3E-05          Execution time    0.1 s
+ RI-RS grid eval   3 / 200,   3C error: 5.0E-06          Execution time    0.1 s
+ RI-RS grid eval  10 / 200,   3C error: 7.8E-07          Execution time    0.1 s
+ RI-RS grid eval  30 / 200,   3C error: 9.0E-08          Execution time    0.1 s
+ RI-RS grid eval 100 / 200,   3C error: 1.4E-08          Execution time    0.1 s
+ RI-RS grid eval 200 / 200,   3C error: 7.7E-09          Execution time    0.2 s
+ 
+ Normalized 3C error:                                                    7.7E-09
+ Maximum absolute 3C error:                                              4.3E-05
+ 
+ Total grid points used for RI-RS:                                           378
+ 
+ RI-RS grid optimization completed,                      Execution time   28.6 s
+ 
+ RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
+ RI-RS D_ll'^R cells R:                                                     3257
+ RI-RS D transpose-unique translations:                                     1629
+ RI-RS D translations: 1629 folded into 64 mesh blocks and one Gamma block
+ D storage on rank 0 [MiB], explicit / folded:     882.93 /      17.62
+ D_ll'^R Cell-image pairs
+ 2080 / 1402440   0.1 %
+                                                           Total time:     0.0 s
+ D_ll'^R Cell-image pairs
+ 4656 / 1402440   0.3 %
+                                                           Total time:     0.0 s
+ D_ll'^R Cell-image pairs
+ 18528 / 1402440   1.3 %
+                                                           Total time:     0.0 s
+ D_ll'^R Cell-image pairs
+ 51360 / 1402440   3.7 %
+                                                           Total time:     0.1 s
+ D_ll'^R Cell-image pairs
+ 140776 / 1402440  10.0 %
+                                                           Total time:     0.3 s
+ D_ll'^R Cell-image pairs
+ 424216 / 1402440  30.2 %
+                                                           Total time:     0.8 s
+ D_ll'^R Cell-image pairs
+ 841896 / 1402440  60.0 %
+                                                           Total time:     1.6 s
+ D_ll'^R Cell-image pairs
+ 1273416 / 1402440  90.8 %
+                                                           Total time:     2.5 s
+ D_ll'^R Cell-image pairs
+ 1402440 / 1402440 100.0 %
+                                                           Total time:     2.7 s
+ RI-RS D construction, Exec. time:                                        2.96 s
+ After distribution of D_ll'^R:
+ Available memory per MPI process                                        58.4 GB
+ Used memory per MPI process                                              0.3 GB
+ Used memory of the node per MPI process                                  9.2 GB
+ Periodic RI-RS automatic R_cut^(lP):                                     29.5 Å
+ RI-RS d_lP^R cells R:                                                      1987
+ RI-RS d_lP translations: 1987 folded into 64 mesh blocks. Extra Gamma blocks: 0
+ d_lP output storage on rank 0 [MiB], explicit / folded:     115.43 /       3.72
+ d_lP memory budget per rank after reserve:                            52.528 GB
+ d_lP analytic grid rows times RI functions                              1.0E+12
+ d_lP analytic AO products times rows times RI functions                 2.0E+14
+ d_lP estimated time of the analytic integrals                           111.8 s
+ d_lP estimated analytic peak per rank:                                 0.084 GB
+ d_lP analytic space-group operations:                                         6
+ d_lP analytic pairs (mu0 nuS'):                                            2089
+ d_lP analytic pair data per rank [GB]:                                     0.04
+ d_lP analytic ranks per group holding d_lP:                                   1
+ d_lP analytic accumulator of rank 0 [GB]:                                  0.02
+ d_lP analytic integral buffers of the threads per rank [GB]:               0.00
+ d_lP analytic symmetry-unique blocks of rank 0:                           17624
+ d_lP analytic setup before the first block, time:                         3.3 s
+ d_lP unique blocks done (rank 0)    19 / 17624   0.1 %    Total time:     1.8 s
+ d_lP unique blocks done (rank 0)    53 / 17624   0.3 %    Total time:     5.5 s
+ d_lP unique blocks done (rank 0)   178 / 17624   1.0 %    Total time:    16.1 s
+ d_lP unique blocks done (rank 0)   529 / 17624   3.0 %    Total time:    31.6 s
+ d_lP unique blocks done (rank 0)  1763 / 17624  10.0 %    Total time:    75.0 s
+ d_lP unique blocks done (rank 0)  5288 / 17624  30.0 %    Total time:   127.9 s
+ d_lP unique blocks done (rank 0) 10576 / 17624  60.0 %    Total time:   145.1 s
+ d_lP unique blocks done (rank 0) 15862 / 17624  90.0 %    Total time:   161.8 s
+ d_lP unique blocks done (rank 0) 17624 / 17624 100.0 %    Total time:   164.4 s
+ d_lP analytic unique-block integral evaluations (all ranks):            5.7E+04
+ d_lP analytic integral blocks (a b S'|c T'):                            3.2E+05
+ d_lP analytic integral blocks contracted:                               1.6E+05
+ d_lP completed analytic integration, Exec. time:                        170.2 s
+ RI-RS d_lP computation:                                                ANALYTIC
+ After RI-RS d_lP computation
+ Available memory per MPI process                                        54.7 GB
+ Used memory per MPI process                                              0.4 GB
+ Used memory of the node per MPI process                                 12.8 GB
+ Z_lP(q) q-point                   2 / 10  20.0 %          Total time:     0.0 s
+ Z_lP(q) q-point                   4 / 10  40.0 %          Total time:     0.1 s
+ Z_lP(q) q-point                   6 / 10  60.0 %          Total time:     0.1 s
+ Z_lP(q) q-point                  10 / 10 100.0 %          Total time:     0.1 s
+ Completed computing Z_lP(q), Exec. time:                                173.3 s
+     1 NoMix/Diag. 0.20E+00  206.7     2.03141965       -35.2105840612 -3.52E+01
+     2 Broy./Diag. 0.20E+00    0.5     0.07496716       -35.2109180109 -3.34E-04
+     3 Broy./Diag. 0.20E+00    0.5     0.01118286       -35.2122237687 -1.31E-03
+     4 Broy./Diag. 0.20E+00    0.5     0.00840175       -35.2122329912 -9.22E-06
+     5 Broy./Diag. 0.20E+00    0.5     0.00083102       -35.2118953237  3.38E-04
+     6 Broy./Diag. 0.20E+00    0.5     0.00055030       -35.2115729433  3.22E-04
+     7 Broy./Diag. 0.20E+00    0.5     0.00015906       -35.2110598364  5.13E-04
+     8 Broy./Diag. 0.20E+00    0.5     0.00013211       -35.2110668160 -6.98E-06
+     9 Broy./Diag. 0.20E+00    0.5     0.00000324       -35.2111146013 -4.78E-05
+    10 Broy./Diag. 0.20E+00    0.5     0.00000163       -35.2111137673  8.34E-07
+    11 Broy./Diag. 0.20E+00    0.5     0.00000010       -35.2111089220  4.85E-06
+
+  *** SCF run converged in    11 steps ***
+
+
+  Electronic density on regular grids:        -16.0000000000        0.0000000000
+  Core density on regular grids:               16.0000000000       -0.0000000000
+  Total charge density on r-space grids:       -0.0000000000
+  Total charge density g-space grids:          -0.0000000000
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:                -76.05955879256932
+  Core Hamiltonian energy:                                     16.08636795038555
+  Hartree energy:                                              30.95096359277638
+  Exchange-correlation energy:                                 -5.01519671010066
+  Hartree-Fock Exchange energy:                                -1.17368496250108
+
+  Total energy:                                               -35.21110892200913
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population                           Net charge
+       1     Cs       1          8.316366                              0.683634
+       2     Cl       2          7.683634                             -0.683634
+ # Total charge                             16.000000                  0.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population                    Net charge
+      1       Cs     1       9.000          9.698                        -0.698
+      2       Cl     2       7.000          6.302                         0.698
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -35.211108922009132
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ MP_Alltoall         21868                   5861.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 4     collocate ortho    CPU                                  71736      52.17%
+ 4     integrate ortho    CPU                                  65758      47.82%
+ 0     collocate general  CPU                                      4       0.00%
+ 0     integrate general  CPU                                      2       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                            468     0.000     0.000     0.163     0.177
+ 3d_local                            46     0.000     0.001     0.062     0.073
+ 2d_local                           203     0.000     0.000     0.064     0.066
+ 3d_l_fw_o_4_4_4                     24     0.039     0.046     0.039     0.046
+ 2d_l_bw_o_64_64_16                  77     0.041     0.042     0.041     0.042
+ 1d_local                           203     0.000     0.000     0.029     0.029
+ 3d_l_bw_o_4_4_4                     22     0.022     0.026     0.022     0.026
+ 2d_l_fw_o_64_64_16                  57     0.018     0.019     0.018     0.019
+ 1d_l_bw_o_64_1024                   77     0.017     0.018     0.017     0.018
+ 1d_l_fw_o_64_1024                   57     0.010     0.010     0.010     0.010
+ register_2d_local                    8     0.000     0.000     0.009     0.009
+ register_2d_l_fw_o_36_36_9           1     0.002     0.002     0.002     0.002
+ register_2d_l_fw_o_24_24_6           1     0.002     0.002     0.002     0.002
+ 2d_l_bw_o_36_36_9                   11     0.002     0.002     0.002     0.002
+ register_2d_l_bw_o_36_36_9           1     0.002     0.002     0.002     0.002
+ register_2d_l_bw_o_24_24_6           1     0.001     0.001     0.001     0.001
+ 2d_l_fw_o_36_36_9                   12     0.001     0.001     0.001     0.001
+ 2d_l_bw_o_24_24_6                   11     0.001     0.001     0.001     0.001
+ register_1d_local                    8     0.000     0.000     0.001     0.001
+ 1d_l_bw_o_36_327                    11     0.000     0.001     0.000     0.001
+ 1d_l_fw_o_36_327                    12     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_64_64_16          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_12_12_3           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_145            1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_24_24_6                   12     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_36_327            1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_24_145                    11     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_327            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_145            1     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_24_145                    12     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_12_12_3           1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_64_64_16          1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_12_12_3                   11     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_12_39                     12     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_12_39                     11     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_12_12_3                   12     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_64_1024           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_12_39             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_12_39             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_64_1024           1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           4           4
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 413
+
+ -------------------------------------------------------------------------------
+ ----                             MULTIGRID INFO                            ----
+ -------------------------------------------------------------------------------
+ count for grid        1:           2171          cutoff [a.u.]          300.00
+ count for grid        2:          27658          cutoff [a.u.]          100.00
+ count for grid        3:          18154          cutoff [a.u.]           33.33
+ count for grid        4:           9067          cutoff [a.u.]           11.11
+ total gridlevel count  :          57050
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                8
+ MP_Bcast             4686                   9508.
+ MP_Allreduce        32804                   4557.
+ MP_Gather              33                 506568.
+ MP_Sync                 4
+ MP_Alltoall           304                2968583.
+ MP_SendRecv           172                 158256.
+ MP_ISendRecv          135                 170223.
+ MP_Wait               418
+ MP_comm_split          15
+ MP_ISend              392                   3101.
+ MP_IRecv              536                   2296.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ R. Tyagi, M. Graml, J. Wilhelm.
+ arXiv, 2612.18643 (2026).
+ Low-Scaling G0W0 with Real-Space Resolution of the Identity for Thousands of 
+ Atoms.
+ https://doi.org/10.48550/arXiv.2612.18643
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ A. Togo, I. Tanaka.
+ arXiv, 1808.01590 (2018).
+ Spglib : a software library for crystal symmetry search.
+
+ G. L. Stoychev, A. A. Auer, F. Neese.
+ J. Chem. Theory Comput. 13, 554-562 (2017).
+ Automatic Generation of Auxiliary Basis Sets.
+ https://doi.org/10.1021/acs.jctc.6b01041
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ M. Guidon, J. Hutter, J. VandeVondele.
+ J. Chem. Theory Comput. 5, 3010-3021 (2009).
+ Robust Periodic Hartree-Fock Exchange for Large-Scale Simulations Using 
+ Gaussian Basis Sets.
+ https://doi.org/10.1021/ct900494g
+
+ M. Guidon, F. Schiffmann, J. Hutter, J. VandeVondele.
+ J. Chem. Phys. 128, 214104 (2008).
+ Ab initio molecular dynamics using hybrid density functionals.
+ https://doi.org/10.1063/1.2931945
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ J. Heyd, G. E. Scuseria.
+ J. Chem. Phys. 120, 7274-7280 (2004).
+ Assessment and validation of a screened Coulomb hybrid density functional.
+ https://doi.org/10.1063/1.1668634
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ R. H. Byrd, P. H. Lu, J. Nocedal, C. Y. Zhu.
+ SIAM J. Sci. Comput. 16, 1190-1208 (1995).
+ A Limited Memory Algorithm for Bound Constrained Optimization.
+ https://doi.org/10.1137/0916069
+
+ C.-L. Fu, K.-M. Ho.
+ Phys. Rev. B 28, 5480-5486 (1983).
+ First-principles calculation of the equilibrium ground-state properties of 
+ transition metals: Applications to Nb and Mo.
+ https://doi.org/10.1103/PhysRevB.28.5480
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.076    0.077  212.677  212.678
+ qs_energies                          1  2.0    0.007    0.007  212.261  212.261
+ scf_env_do_scf                       1  3.0    0.000    0.000  211.657  211.657
+ scf_env_do_scf_inner_loop           11  4.0    0.016    0.016  211.657  211.657
+ qs_ks_update_qs_env                 11  5.0    0.000    0.000  209.972  209.974
+ rebuild_ks_matrix                   11  6.0    0.000    0.000  209.761  209.763
+ qs_ks_build_kohn_sham_matrix        11  7.0    0.014    0.015  209.761  209.763
+ hfx_ks_matrix_kp                    11  8.0    0.024    0.024  207.770  208.031
+ hfx_ri_rs_kp_update_ks              11  9.0    0.039    0.039  207.344  207.490
+ setup_hfx_ri_rs_kp                   1 10.0    0.006    0.014  206.299  206.307
+ ri_rs_kp_create                      1 11.0    0.000    0.000  205.264  205.264
+ compute_Z_lP_q                       1 12.0    0.033    0.033  173.340  173.340
+ compute_d_lP_R_analytic              1 13.0  161.936  163.475  170.248  170.248
+ optimize_ri_rs_grid                  1 12.0    0.000    0.000   31.924   31.924
+ optimize_grid_coordinates            1 13.0    1.693    2.074   28.570   28.570
+ ri_rs_fit_error_and_grid_gradi     201 14.0    0.075    0.089   25.324   27.194
+ ri_rs_fit_error_and_grid_gradi     200 15.0    7.922    8.749    7.922    8.749
+ ri_rs_fit_error_and_grid_gradi     201 15.0    6.802    7.820    6.991    7.936
+ ri_rs_fit_error_and_grid_gradi     201 15.0    0.001    0.001    7.418    7.854
+ cholesky_factor_of_ri_rs_fit       201 16.0    0.323    0.374    7.417    7.853
+ abc_contract_xsmm                59905 14.0    6.632    6.672    6.632    6.672
+ cholesky_factor_of_ri_rs_fit_d     201 17.0    5.713    5.918    5.713    5.918
+ sum_accumulator_over_rank_grou       1 14.0    0.004    0.005    1.570    3.590
+ mp_comm_split_type                   8 13.9    1.568    3.578    1.568    3.578
+ ri_rs_fit_error_and_grid_gradi     146 15.0    2.911    3.430    2.918    3.437
+ select_ri_rs_grid_by_cholesky        1 13.0    0.000    0.000    3.314    3.314
+ select_cholesky_grid_iatom           1 14.0    0.001    0.001    2.731    3.314
+ select_cholesky_grid_points          1 15.0    2.616    3.179    2.709    3.299
+ mp_max_i                           760  5.0    1.481    2.983    1.481    2.983
+ build_D_llp_R_full                   1 13.0    0.004    0.004    2.964    2.964
+ compute_D_llp                        1 14.0    2.559    2.716    2.689    2.845
+ sum_up_and_integrate                11  8.0    0.000    0.000    1.398    2.163
+ integrate_v_rspace                  11  9.0    0.000    0.000    1.392    2.144
+ cholesky_factor_of_ri_rs_fit_d     201 17.0    1.381    1.647    1.381    1.647
+ fft_wrap_pw1pw2                    203  9.7    0.003    0.003    0.557    1.324
+ fft_wrap_pw1pw2_300                134 10.8    0.007    0.007    0.528    1.294
+ fft3d_ps                           203 11.7    0.125    0.128    0.513    1.280
+ mp_bcast_dm                       2044  8.0    0.591    1.177    0.591    1.177
+ mp_alltoall_z22v                   225 13.7    0.348    1.111    0.348    1.111
+ potential_pw2rs                     11 10.0    0.000    0.001    0.342    1.095
+ qs_rho_update_rho_low               12  5.0    0.000    0.000    1.086    1.088
+ calculate_rho_elec                  12  6.0    0.004    0.004    1.086    1.088
+ yz_to_x                             93 12.4    0.013    0.014    0.324    1.076
+ grid_integrate_task_list            11 10.0    1.025    1.047    1.025    1.047
+ dbcsr_add_d                      54318  9.5    0.037    0.037    0.766    1.008
+ grid_collocate_task_list            12  7.0    0.970    0.990    0.970    0.990
+ dbcsr_add_anytype                54318 10.5    0.150    0.202    0.729    0.971
+ ri_2c_integrals_of_all_cells         1 11.0    0.005    0.005    0.678    0.678
+ copy_dbcsr_to_fm                  2103 12.0    0.013    0.014    0.512    0.625
+ dbcsr_complete_redistribute       3124 11.4    0.071    0.075    0.491    0.603
+ dbcsr_finalize                  104685  9.3    0.155    0.204    0.439    0.570
+ qs_vxc_create                       11  8.0    0.000    0.000    0.541    0.542
+ xc_vxc_pw_create                    11  9.0    0.006    0.006    0.541    0.542
+ mp_allgatherv_dv                   816 15.4    0.275    0.464    0.275    0.464
+ xc_rho_set_and_dset_create          11 10.0    0.020    0.021    0.456    0.459
+ mp_max_d                         27175  7.0    0.196    0.434    0.196    0.434
+ xc_functional_eval                  22 11.0    0.000    0.000    0.371    0.372
+ ao_image_values_on_grid           7726 14.6    0.367    0.368    0.367    0.368
+ hfx_matrix_at_k_points              11 10.0    0.002    0.002    0.346    0.347
+ build_2c_integrals                   1 12.0    0.054    0.124    0.147    0.341
+ mp_alltoall_i22                   3124 12.4    0.205    0.314    0.205    0.314
+ xwpbe_lda_eval                      11 12.0    0.311    0.312    0.311    0.312
+ qs_scf_new_mos_kp                   11  5.0    0.000    0.000    0.302    0.305
+ do_general_diag_kp                  11  6.0    0.002    0.002    0.302    0.305
+ dbcsr_merge_all                  57442 12.6    0.165    0.214    0.200    0.259
+ qs_energies_init_hamiltonians        1  3.0    0.001    0.001    0.235    0.236
+ transfer_rs2pw                      50  7.9    0.000    0.000    0.169    0.226
+ transfer_rs2pw_300                  14  8.8    0.010    0.011    0.164    0.221
+ mp_sendrecv_dv                     150  9.9    0.156    0.213    0.156    0.213
+ evaluate_core_matrix_traces         11  6.0    0.000    0.000    0.211    0.211
+ calculate_ptrace_kp                 22  7.0    0.000    0.000    0.211    0.211
+ dbcsr_dot_batch                     22  8.0    0.104    0.105    0.210    0.211
+ ab_contract                      94127 13.0    0.082    0.205    0.082    0.205
+ dbcsr_copy                       59256  7.5    0.107    0.110    0.196    0.200
+ build_core_hamiltonian_matrix        1  4.0    0.005    0.005    0.119    0.192
+ mp_sum_dv                         4925 15.7    0.151    0.191    0.151    0.191
+ self_consistency_check              11  5.0    0.024    0.024    0.190    0.191
+ dbcsr_iterator_start            155262  9.4    0.131    0.153    0.161    0.187
+ ao_bloch_sums_on_grid                1 11.0    0.001    0.001    0.183    0.184
+ init_scf_run                         1  3.0    0.000    0.000    0.167    0.173
+ scf_env_initial_rho_setup            1  4.0    0.000    0.000    0.167    0.173
+ kpoint_density_transform            11  7.0    0.002    0.004    0.168    0.170
+ kpoint_density_transform_batch      11  8.0    0.011    0.011    0.165    0.168
+ X_ll_fft_execute                    11 11.0    0.147    0.151    0.147    0.151
+ scf_post_calculation_gpw             1  3.0    0.000    0.000    0.145    0.145
+ write_available_results              1  4.0    0.000    0.000    0.145    0.145
+ write_mo_free_results                1  5.0    0.001    0.001    0.144    0.145
+ cp_sm_mix                        27159  6.0    0.056    0.057    0.140    0.142
+ qs_env_update_s_mstruct              1  4.0    0.000    0.000    0.099    0.136
+ dbcsr_iterator_stop             155262  9.4    0.096    0.109    0.117    0.133
+ density_rs2pw                       12  7.0    0.000    0.000    0.105    0.132
+ dbcsr_create_new                 80013  8.0    0.094    0.095    0.126    0.127
+ cell_to_k_transform                  7 13.9    0.122    0.124    0.122    0.124
+ calculate_rho_core                   1  5.0    0.000    0.001    0.078    0.118
+ add_images_of_bloch_matrices        11 10.0    0.079    0.113    0.083    0.116
+ compute_G_ll_k_from_MOs             11 11.0    0.070    0.072    0.107    0.113
+ dbcsr_set                       119178  8.7    0.068    0.069    0.105    0.110
+ topology_control                     1  2.0    0.019    0.020    0.106    0.106
+ qs_init_subsys                       1  2.0    0.012    0.013    0.106    0.106
+ kpoint_operator_prepare             12  7.0    0.019    0.019    0.104    0.106
+ compute_ri_interaction_q             1 11.0    0.010    0.011    0.092    0.104
+ create_qs_kind_set                   1  2.0    0.006    0.007    0.098    0.098
+ dbcsr_work_create                57442 11.6    0.052    0.067    0.075    0.098
+ solve_for_Z_lP_q                     2 13.0    0.043    0.056    0.093    0.093
+ read_qs_kind                         2  3.0    0.049    0.055    0.092    0.092
+ gspace_mixing                       10  5.0    0.008    0.009    0.091    0.092
+ dbcsr_work_destroy_all           57442 12.6    0.051    0.067    0.069    0.091
+ bloch_matrices_of_images            13 10.2    0.046    0.065    0.078    0.083
+ mp_sum_scatter_zv                   13 11.2    0.032    0.083    0.032    0.083
+ mp_alltoall_d11v                  9409 12.4    0.059    0.081    0.059    0.081
+ cp_dbcsr_alloc_block_from_nbl    20101  5.9    0.029    0.031    0.070    0.080
+ unique_integral_blocks_of_rank       1 14.0    0.074    0.076    0.078    0.080
+ rskp_capture                        12  8.0    0.050    0.060    0.078    0.080
+ xc_pw_divergence                    11 10.0    0.010    0.010    0.076    0.079
+ calculate_first_density_matrix       1  5.0    0.001    0.001    0.073    0.079
+ qs_env_setup                         1  3.0    0.000    0.001    0.078    0.079
+ qs_env_rebuild_pw_env                2  3.5    0.001    0.001    0.077    0.078
+ pw_env_rebuild                       1  5.0    0.008    0.009    0.076    0.077
+ add_ll_matrices_times_vectors       11 11.0    0.041    0.042    0.072    0.076
+ mp_alltoall_z11v                    25 12.1    0.072    0.076    0.072    0.076
+ calculate_hirshfeld_normalizat       1  6.0    0.019    0.074    0.075    0.075
+ read_kpoints_restart                 1  6.0    0.003    0.005    0.067    0.068
+ x_to_yz                            110 12.9    0.023    0.024    0.053    0.066
+ dbcsr_data_release              318868 10.9    0.054    0.063    0.054    0.063
+ pbe_lda_eval                        11 12.0    0.060    0.061    0.060    0.061
+ hirshfeld_integration                1  6.0    0.015    0.059    0.060    0.060
+ mp_cart_sub                       4208 14.0    0.059    0.060    0.059    0.060
+ kp_density_contract                 33  9.0    0.056    0.057    0.056    0.057
+ sum_ewald_reciprocal                 2 12.0    0.042    0.053    0.042    0.053
+ mp_cart_create                    2112 14.0    0.049    0.050    0.049    0.050
+ copy_fm_to_dbcsr                  1021  7.0    0.002    0.002    0.049    0.050
+ rs_gather_matrices                  11 10.0    0.001    0.003    0.025    0.049
+ connectivity_control                 1  3.0    0.003    0.004    0.047    0.047
+ dbcsr_destroy                    28164  4.2    0.025    0.026    0.045    0.046
+ dbcsr_reserve_blocks             21122  7.1    0.030    0.037    0.037    0.045
+ parser_read_line                 13529  4.0    0.003    0.003    0.043    0.045
+ dbcsr_data_new                  163606 11.5    0.038    0.045    0.038    0.045
+ kp_density_plan                     11  9.0    0.013    0.015    0.042    0.044
+ parser_read_line_low                18  5.0    0.006    0.021    0.040    0.043
+ dbcsr_zero                      119178  9.7    0.037    0.042    0.037    0.042
+ broadcast_input_information         18  6.0    0.010    0.010    0.034    0.041
+ build_core_ppnl                      1  5.0    0.016    0.040    0.016    0.040
+ build_cluster_3c_int                 1 13.0    0.023    0.024    0.039    0.039
+ build_core_ppl                       1  5.0    0.011    0.039    0.011    0.039
+ build_overlap_matrix_low             1  5.0    0.013    0.022    0.029    0.039
+ topology_generate_bond               1  4.0    0.000    0.000    0.038    0.039
+ compute_max_radius                   1  6.0    0.038    0.038    0.038    0.038
+ broyden_mixing                      10  6.0    0.029    0.030    0.032    0.037
+ build_kinetic_matrix_low             1  5.0    0.012    0.021    0.025    0.035
+ dbcsr_iterator_seek             155262 10.4    0.030    0.035    0.030    0.035
+ ri_2c_integrals_cells_to_q_of_       1 12.0    0.000    0.000    0.033    0.034
+ mixing_allocate                      1  3.0    0.005    0.005    0.030    0.032
+ kp_density_reduce                   33  9.0    0.000    0.000    0.031    0.032
+ topology_generate_bond_3             1  5.0    0.001    0.002    0.028    0.029
+ mp_sum_scatter_dv                   33 10.0    0.026    0.028    0.026    0.028
+ merge_index                      57442 13.6    0.020    0.028    0.020    0.028
+ mp_bcast_i_src                    1097  7.0    0.019    0.028    0.019    0.028
+ build_fist_neighbor_lists            1  6.0    0.004    0.005    0.027    0.027
+ crystal_space_group                  1 14.0    0.000    0.000    0.024    0.026
+ pw_grid_create_extended              4  6.0    0.006    0.007    0.026    0.026
+ crys_sym_gen                         2  9.0    0.024    0.026    0.024    0.026
+ mp_mem_node_per_rank_GB              6 12.7    0.002    0.002    0.014    0.026
+ ri_rs_D_R_to_q                       2 14.0    0.000    0.000    0.024    0.026
+ evaluate_cluster_ao_values           1 15.0    0.018    0.025    0.018    0.025
+ pw_axpy                             81  8.5    0.010    0.024    0.010    0.024
+ mp_sum_im3                          38  8.9    0.012    0.024    0.012    0.024
+ dbcsr_make_index_exist           80013  9.0    0.023    0.023    0.023    0.023
+ build_nonbonded_neighbor_lists       1  7.0    0.022    0.022    0.023    0.023
+ bvk_supercell_to_images             10  6.0    0.009    0.022    0.009    0.022
+ mp_sum_d                           642  5.2    0.013    0.022    0.013    0.022
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-28 11:41:17.894
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2cn0292
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2880192
+  **** **  *******  **  PROGRAM STOPPED IN
