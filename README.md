@@ -13,13 +13,15 @@ Both programs were built from the same CP2K master of 28 December 2026 (commit 3
 
 8 MPI ranks x 8 threads, cc-pVTZ-GTH-HF basis sets (Pt and Br: ccGRB-T), default number of grid points. (a) Time of the grid optimization. (b) Total run time. (c) Error of the total energy with respect to Hartree-Fock with four-centre integrals (`results/molecules/exact`).
 
-The grid optimization is faster for the systems with water, where the old rule gave clusters of 8 atoms. It is slower for CHFClBr, 1-fluoro-4-nitrobenzene and benzene: a hydrogen atom bonded to carbon had one neighbour in its cluster with the old rule and has three with the new rule.
+The grid optimization is faster for the systems with water, where the old rule gave clusters of 8 atoms. It is slower for CHFClBr and 1-fluoro-4-nitrobenzene: a hydrogen atom bonded to carbon had one neighbour in its cluster with the old rule and has three with the new rule.
 
 ## Molecules, G₀W₀@PBE
 
 `gw_*`: aug-TZVP-MOLOPT-GTH-tier-2 basis sets, default number of grid points. The reference `*_r20` has 20 instead of 7 grid points per atomic orbital.
 
-The runs with the new rule are being repeated with the final code; a figure follows. The same holds for the runs `*_r12` with 12 grid points per atomic orbital and for Si₄₅H₅₆.
+![Band gaps](gw.png)
+
+(a) Time of the grid optimization. (b) Error of the G₀W₀ HOMO-LUMO gap with respect to 20 grid points per atomic orbital.
 
 ## Crystals, Hartree-Fock
 
